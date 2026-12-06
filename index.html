@@ -139,13 +139,19 @@ main{padding-bottom:130px}
 /* finanzas */
 .hv{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(0,0,0,.2)}
 .hv>*{position:relative}.hv .glow{position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),transparent 68%)}
-.hpl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.hpl>div{background:color-mix(in srgb,var(--on) 13%,transparent);border-radius:18px;padding:12px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--on) 20%,transparent)}.hpl b{display:block;font-size:19px;margin-top:2px}
+.hpl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.hpl>div{background:color-mix(in srgb,var(--on) 13%,transparent);border-radius:18px;padding:12px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--on) 20%,transparent)}.hpl b{display:block;font-size:19px;margin:2px 0}.hpl small{display:block;white-space:nowrap}
 .gc,.ft{border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:block;width:100%}
 .gc{grid-column:1/-1;border-radius:28px;padding:18px;background:var(--card)}
 .ft{border-radius:26px;padding:16px;min-height:144px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 40%,transparent),color-mix(in srgb,var(--tc) 8%,var(--card)))}
 .ft .bi{margin-bottom:auto}.ft b{font-size:26px;letter-spacing:-.03em;margin-top:14px}.ft small{font-size:13px}
 .mm{display:flex;align-items:center;gap:10px;margin-top:11px}.mm span{width:64px;font-size:14px;color:var(--mut)}.mm i{flex:1;height:10px;border-radius:5px;background:var(--fill);overflow:hidden;display:block}.mm em{display:block;height:100%;border-radius:5px;animation:gw .9s cubic-bezier(.2,.8,.2,1) .2s both}.mm b{min-width:86px;text-align:right;font-size:15px}
 .ring{width:64px;height:64px;flex:none}
+
+.face{padding:15px 16px}
+.fb{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fcols{gap:18px}.fcols b{font-size:22px}
+.mc{position:relative;width:52px;height:32px;flex:none;display:block}.mc i{position:absolute;top:0;width:32px;height:32px;border-radius:50%}
+.mc i:first-child{left:0;background:#eb001b}.mc i:last-child{right:0;background:#f79e1b;opacity:.92;mix-blend-mode:normal}
 </style></head><body>
 <div id="app"><nav id="nav"></nav><main id="main"></main></div><div id="m"></div>
 <script>
@@ -167,7 +173,8 @@ function fin(){const m=today().slice(0,7),I=S.mov.filter(x=>x.t=='in'),O=S.mov.f
 return{disp:r2(S.bal+sum(I.map(x=>x.imp))-sum(O.map(x=>x.imp))),mi:sum(I.filter(x=>x.f.startsWith(m)).map(x=>x.imp)),mo:sum(O.filter(x=>x.f.startsWith(m)).map(x=>x.imp)),pend:sum(P.map(i=>calc(i).total)),proc:sum(P.filter(i=>i.st==1).map(i=>calc(i).total)),fact:sum(S.inv.map(i=>calc(i).total)),cob:sum(C.map(i=>i.rec)),ivaR:sum(S.inv.map(i=>calc(i).iva)),ivaC:sum(C.map(i=>calc(i).iva)),ret:sum(C.map(i=>calc(i).irpf)),P}}
 function FCard(f){const m=today().slice(0,7),ah=r2(sum(S.goals.map(g=>g.ah||0))),C={};S.mov.filter(x=>x.t=='out'&&x.f.startsWith(m)).forEach(x=>{const k=x.cat||'Otros';C[k]=(C[k]||0)+x.imp});
 const cs=Object.entries(C).sort((a,b)=>b[1]-a[1]).slice(0,3),g=S.goals[0],gp=g&&g.obj>0?Math.min(100,Math.round(g.ah/g.obj*100)):0;
-return`<div class=flip data-a=flip><div class=flin><div class="face front"><div class="row sp"><b class=bn>nōva.</b><small>Toca para girar</small></div><div class=fcols><div><small>Ahorros</small><b>${eur(ah)}</b></div><div><small>Gastos este mes</small><b>${eur(f.mo)}</b></div></div></div>
+return`<div class=flip data-a=flip><div class=flin><div class="face front"><div class="row sp"><b class=bn>nōva.</b><small>Toca para girar</small></div>
+<div class=fb><div class=fcols><div><small>Ahorros</small><b>${eur(ah)}</b></div><div><small>Gastos este mes</small><b>${eur(f.mo)}</b></div></div><span class=mc><i></i><i></i></span></div></div>
 <div class="face back"><small>Gastos por categoría · este mes</small>${cs.length?cs.map(c=>`<div class=cr><span>${esc(c[0])}</span><div class=pb><em style="width:${Math.round(c[1]/f.mo*100)}%"></em></div><b>${eur(c[1])}</b></div>`).join(''):'<p class=mut style="margin:4px 0">Aún no hay gastos este mes.</p>'}${g?`<small style="margin-top:auto">${esc(g.n)} · ${gp}% de ${eur(g.obj)}</small><div class=pb><em style="width:${gp}%"></em></div>`:''}</div></div></div>`}
 const IC={inicio:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',docs:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',fin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 1 0 0 6M8 11h5M8 13h5"/>',ia:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'};
 IC.aj='<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>';const NAV=[['inicio','Inicio'],['plan','Planner'],['fin','Finanzas'],['aj','Ajustes']];
@@ -183,7 +190,7 @@ return hd(g+(S.name?' '+esc(S.name):''),'Un nuevo día para organizar tus ideas.
 ${AL.length?`<p class=sh2>Avisos</p><div class=ls>${AL.map(a=>`<div class=rw data-a=go data-i=${a[2]}><span class=dt style="background:${a[0]}"></span><div>${a[1]}</div><span class=ch>›</span></div>`).join('')}</div>`:''}
 ${FCard(f)}
 <div class="row sp sh2"><span>Carpetas</span><button class=lk data-a=newfol>Nueva</button></div>
-${S.fol.length?`<div class=fg>${S.fol.map(FG).join('')}</div>`:'<div class=ls><div class=rw><div class=mut>Crea tu primera carpeta con «Nueva».</div></div></div>'}`}
+${S.fol.length?`<div class=fg>${S.fol.filter(x=>!isPre(x)).map(FG).join('')}</div>`:'<div class=ls><div class=rw><div class=mut>Crea tu primera carpeta con «Nueva».</div></div></div>'}`}
 function Cal(){const td=today(),m=S.cm||td.slice(0,7),y=+m.slice(0,4),mo=+m.slice(5,7),off=(new Date(y,mo-1,1).getDay()+6)%7,dim=new Date(y,mo,0).getDate(),sel=S.cd||td,E={},put=(d,k)=>{if(d)(E[d]=E[d]||new Set()).add(k)};
 S.tasks.forEach(t=>put(t.d,t.done?'ok':t.d<td?'er':'ac'));
 S.inv.forEach(i=>{if(i.st==2)put(i.fc,'ok');else{const e=est(i);put(e,e<td?'er':'wa')}});
@@ -243,7 +250,7 @@ pl=(n,a,b)=>n+' '+(n==1?a:b),mm=Math.max(1,f.mi,f.mo),
 tile=(k,i,c,d,n,l)=>`<button class=ft style="--i:${i};--tc:${c}" data-a=ft data-i=${k}>${ic(d,c)}<b>${n}</b><small>${l}</small></button>`;
 return hd('Finanzas','Claridad sobre tu dinero.')+`<div class=fh>
 <div class=hv style="--i:0"><div class=glow></div><small>Dinero disponible</small><div class=hb data-v=${f.disp}>${eur(f.disp)}</div>
-<div class=hpl><div><small>Por cobrar</small><b>${eur(f.pend)}</b></div><div><small>${nx?'Próximo cobro · '+fd(est(nx)):'Próximo cobro'}</small><b>${nx?eur(calc(nx).total):'—'}</b></div></div>
+<div class=hpl><div><small>Por cobrar</small><b>${eur(f.pend)}</b><small>${pl(P.length,'factura','facturas')}</small></div><div><small>Próximo cobro</small><b>${nx?eur(calc(nx).total):'—'}</b><small>${nx?fd(est(nx)):'Sin fechas'}</small></div></div>
 ${f.fact>0?`<div class=hp><i style="width:${pc}%"></i></div><small>Cobrado ${pc}% de lo facturado</small>`:''}</div>
 <button class=gc style="--i:1" data-a=ft data-i=mov><div class="row sp"><b>Este mes</b><b class="${f.mi-f.mo<0?'er':'ok'}">${f.mi-f.mo<0?'−':'+'}${eur(Math.abs(r2(f.mi-f.mo)))}</b></div>
 <div class=mm><span>Ingresos</span><i><em style="width:${Math.round(f.mi/mm*100)}%;background:var(--ok)"></em></i><b>${eur(f.mi)}</b></div>
